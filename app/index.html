@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kana Quiz — Hiragana &amp; Katakana</title>
+<style>
+/* ===== Default theme (Sakura) ===== */
+:root{
+  --bg1:#2b0f38; --bg2:#5a1b3d; --bg3:#a63a5b; --bg4:#e8698c;
+  --blob1:#ff7ab0; --blob2:#7a4ecb; --blob3:#ffd166;
+  --petal:#ffd7e4;
+  --pink:#ff5a8a; --pink2:#ff8fb3; --pink-dark:#e64a78;
+  --ink:#2c2432; --muted:#8a7f94;
+  --card:#ffffffd9; --card-border:#ffffff66; --card-inset:#ffffffcc; --panel-shadow:rgba(0,0,0,.30);
+  --btn-bg:#fff; --btn-border:#e6dcef; --btn-shadow:rgba(0,0,0,.05);
+  --chip-bg:#fff; --chip-border:#e6dcef;
+  --trouble-box:#fff2f8; --trouble-border:#ffcfdf; --trouble-chip:#fff; --trouble-chip-border:#ffbfd6;
+  --bar-bg:#efe7f6;
+  --prompt-a:#2b0f38; --prompt-b:#7c2b5e; --prompt-border:#ffffff22; --prompt-char:#fff; --prompt-hint:#ffd9e8;
+  --choice-bg:#fff; --choice-border:#e6dcef;
+  --ring-track:#efe7f6; --ring-inner:#fff;
+  --typed-bg:#fff; --typed-off-bg:#f3eef8;
+  --secondary-bg:#fff;
+  --h1:#fff; --subtitle:#ffd9e8;
+  --ok:#34c77b; --no:#f0455c;
+}
+/* ===== Themes ===== */
+body.theme-ocean{
+  --bg1:#082b3a; --bg2:#0e5568; --bg3:#1c8ba6; --bg4:#5fc4d6;
+  --blob1:#39d5c8; --blob2:#3a7bd5; --blob3:#a0f0ff; --petal:#d6f7ff;
+  --pink:#18a6b8; --pink2:#4fd3e0; --pink-dark:#0f8b9c;
+  --ink:#12262c; --muted:#5f7a80;
+  --card:#ffffffd9; --card-border:#ffffff66; --card-inset:#ffffffcc; --panel-shadow:rgba(0,0,0,.30);
+  --btn-bg:#fff; --btn-border:#d6e9ee; --btn-shadow:rgba(0,0,0,.05);
+  --chip-bg:#fff; --chip-border:#d6e9ee;
+  --trouble-box:#eafbff; --trouble-border:#bfe6ef; --trouble-chip:#fff; --trouble-chip-border:#bfe0ea;
+  --bar-bg:#e6f3f7;
+  --prompt-a:#062b38; --prompt-b:#0f6f86; --prompt-border:#ffffff22; --prompt-char:#fff; --prompt-hint:#d6f7ff;
+  --choice-bg:#fff; --choice-border:#d6e9ee;
+  --ring-track:#e6f3f7; --ring-inner:#fff;
+  --typed-bg:#fff; --typed-off-bg:#eaf3f6; --secondary-bg:#fff;
+  --h1:#fff; --subtitle:#d6f7ff;
+}
+body.theme-sunset{
+  --bg1:#2a1030; --bg2:#6b1f3a; --bg3:#c94f3c; --bg4:#f5a05a;
+  --blob1:#ff8f5a; --blob2:#b34ecb; --blob3:#ffd166; --petal:#ffe0c2;
+  --pink:#ff7a3c; --pink2:#ffab6b; --pink-dark:#e0561f;
+  --ink:#2e2018; --muted:#8a7464;
+  --card:#fff8f2d9; --card-border:#ffffff66; --card-inset:#ffffffcc; --panel-shadow:rgba(0,0,0,.30);
+  --btn-bg:#fff; --btn-border:#f0dccb; --btn-shadow:rgba(0,0,0,.05);
+  --chip-bg:#fff; --chip-border:#f0dccb;
+  --trouble-box:#fff3ea; --trouble-border:#ffd9bf; --trouble-chip:#fff; --trouble-chip-border:#ffcfb0;
+  --bar-bg:#f6ebe1;
+  --prompt-a:#2a1030; --prompt-b:#8a3a2a; --prompt-border:#ffffff22; --prompt-char:#fff; --prompt-hint:#ffe0c2;
+  --choice-bg:#fff; --choice-border:#f0dccb;
+  --ring-track:#f6ebe1; --ring-inner:#fff;
+  --typed-bg:#fff; --typed-off-bg:#f6ebe1; --secondary-bg:#fff;
+  --h1:#fff; --subtitle:#ffe0c2;
+}
+body.theme-forest{
+  --bg1:#0b2417; --bg2:#154a2e; --bg3:#2a7d4e; --bg4:#7fd06a;
+  --blob1:#6adf8a; --blob2:#2fa5a0; --blob3:#d0f06a; --petal:#dcf7cf;
+  --pink:#2fae5a; --pink2:#6fd68a; --pink-dark:#1f8f47;
+  --ink:#1c2b20; --muted:#6d8474;
+  --card:#ffffffd9; --card-border:#ffffff66; --card-inset:#ffffffcc; --panel-shadow:rgba(0,0,0,.30);
+  --btn-bg:#fff; --btn-border:#dbead9; --btn-shadow:rgba(0,0,0,.05);
+  --chip-bg:#fff; --chip-border:#dbead9;
+  --trouble-box:#eef9ec; --trouble-border:#cfeccb; --trouble-chip:#fff; --trouble-chip-border:#c8e6c2;
+  --bar-bg:#e9f4e6;
+  --prompt-a:#0b2417; --prompt-b:#1f6b40; --prompt-border:#ffffff22; --prompt-char:#fff; --prompt-hint:#dcf7cf;
+  --choice-bg:#fff; --choice-border:#dbead9;
+  --ring-track:#e9f4e6; --ring-inner:#fff;
+  --typed-bg:#fff; --typed-off-bg:#eef3ec; --secondary-bg:#fff;
+  --h1:#fff; --subtitle:#dcf7cf;
+}
+body.theme-midnight{
+  --bg1:#0a0f1e; --bg2:#111a33; --bg3:#1b2a4a; --bg4:#243a5e;
+  --blob1:#3b5bdb; --blob2:#7a4ecb; --blob3:#1f6f8b; --petal:#8fa6d8;
+  --pink:#6a8bff; --pink2:#9fb4ff; --pink-dark:#4a6ae0;
+  --ink:#e8ecf5; --muted:#97a3bd;
+  --card:#1a2138f0; --card-border:#ffffff22; --card-inset:#ffffff14; --panel-shadow:rgba(0,0,0,.55);
+  --btn-bg:#232b45; --btn-border:#3a4468; --btn-shadow:rgba(0,0,0,.3);
+  --chip-bg:#232b45; --chip-border:#3a4468;
+  --trouble-box:#18203a; --trouble-border:#33406a; --trouble-chip:#232b45; --trouble-chip-border:#3a4468;
+  --bar-bg:#2a3350;
+  --prompt-a:#0d1424; --prompt-b:#243a5e; --prompt-border:#ffffff22; --prompt-char:#fff; --prompt-hint:#c3d0f0;
+  --choice-bg:#232b45; --choice-border:#3a4468;
+  --ring-track:#2a3350; --ring-inner:#1a2138;
+  --typed-bg:#232b45; --typed-off-bg:#1c2440; --secondary-bg:#232b45;
+  --h1:#f2f5ff; --subtitle:#9fb4ff;
+}
+body.theme-rose{
+  --bg1:#1a0b18; --bg2:#2e0f2a; --bg3:#4a1638; --bg4:#6e2148;
+  --blob1:#ff5a8a; --blob2:#7a4ecb; --blob3:#ff9ec4; --petal:#e8a7c6;
+  --pink:#ff5a8a; --pink2:#ff8fb3; --pink-dark:#e64a78;
+  --ink:#f3e6ef; --muted:#b89aae;
+  --card:#241225f0; --card-border:#ffffff22; --card-inset:#ffffff14; --panel-shadow:rgba(0,0,0,.55);
+  --btn-bg:#321a34; --btn-border:#4a2a4d; --btn-shadow:rgba(0,0,0,.3);
+  --chip-bg:#321a34; --chip-border:#4a2a4d;
+  --trouble-box:#2a1430; --trouble-border:#4a2a4d; --trouble-chip:#321a34; --trouble-chip-border:#4a2a4d;
+  --bar-bg:#3a2040;
+  --prompt-a:#1a0b18; --prompt-b:#4a1638; --prompt-border:#ffffff22; --prompt-char:#fff; --prompt-hint:#f3c5dc;
+  --choice-bg:#321a34; --choice-border:#4a2a4d;
+  --ring-track:#3a2040; --ring-inner:#241225;
+  --typed-bg:#321a34; --typed-off-bg:#241225; --secondary-bg:#321a34;
+  --h1:#ffe3f0; --subtitle:#ffb3d1;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{ -webkit-text-size-adjust:100%; scrollbar-width:none; -ms-overflow-style:none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar{ width:0; height:0; display:none; }
+body{
+  font-family:"Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color:var(--ink); min-height:100vh; overflow-x:hidden;
+  display:flex; justify-content:center;
+  padding-top:calc(24px + max(env(safe-area-inset-top, 0px), var(--sat, 0px)));
+  padding-right:16px; padding-bottom:24px; padding-left:16px;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2) 45%,var(--bg3) 80%,var(--bg4));
+  position:relative; transition:background .4s ease;
+}
+
+/* ---- Animated floating blobs ---- */
+.blob{ position:fixed; border-radius:50%; filter:blur(70px); opacity:.55; z-index:0; pointer-events:none; transition:background .4s ease; }
+.b1{ width:340px;height:340px; background:var(--blob1); top:-80px; left:-80px; animation:float 14s ease-in-out infinite; }
+.b2{ width:300px;height:300px; background:var(--blob2); bottom:-60px; right:-60px; animation:float 18s ease-in-out infinite reverse; }
+.b3{ width:220px;height:220px; background:var(--blob3); top:40%; right:-90px; animation:float 22s ease-in-out infinite; }
+@keyframes float{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(-30px,-40px) scale(1.15); }
+}
+
+/* ---- Falling petals ---- */
+.petal{ position:fixed; top:-40px; color:var(--petal); opacity:.85; z-index:0; pointer-events:none;
+  animation:fall linear infinite; font-size:18px; user-select:none; }
+@keyframes fall{
+  0%{ transform:translateY(-10vh) translateX(0) rotate(0deg); opacity:0; }
+  8%{ opacity:.85; }
+  100%{ transform:translateY(110vh) translateX(60px) rotate(360deg); opacity:0; }
+}
+
+.content{ position:relative; z-index:2; width:100%; max-width:640px; }
+
+/* ---- Header ---- */
+header{ text-align:center; margin-bottom:22px; }
+.torii{ font-size:34px; line-height:1; }
+h1{
+  font-size:2.6rem; font-weight:800; color:var(--h1); letter-spacing:.5px;
+  text-shadow:0 4px 18px rgba(0,0,0,.35); margin-top:4px;
+}
+.subtitle{ color:var(--subtitle); font-size:1rem; margin-top:6px; letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+
+/* ---- Card ---- */
+.panel{
+  background:var(--card); border:1px solid var(--card-border);
+  border-radius:22px; padding:26px; margin-bottom:20px;
+  box-shadow:0 18px 50px var(--panel-shadow), inset 0 1px 0 var(--card-inset);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  animation:pop .35s ease;
+}
+@keyframes pop{from{opacity:0; transform:translateY(14px) scale(.98);}to{opacity:1; transform:none;}}
+.hidden{ display:none !important; }
+
+/* ---- Labels ---- */
+.big-label{
+  display:flex; align-items:center; gap:8px; font-weight:700; margin:20px 0 10px; color:var(--ink);
+}
+.big-label:first-child{margin-top:0;}
+.big-label .emoji{ font-size:1.1rem; }
+
+/* ---- Button rows ---- */
+.btn-row{ display:flex; flex-wrap:wrap; gap:10px; }
+.choice, .btn-row button{
+  padding:11px 18px; border:2px solid var(--btn-border); background:var(--btn-bg); color:var(--ink);
+  border-radius:12px; font-family:inherit; font-size:.98rem; font-weight:600; cursor:pointer;
+  transition:all .16s ease; -webkit-tap-highlight-color:transparent;
+  box-shadow:0 2px 6px var(--btn-shadow);
+}
+.choice:hover{border-color:var(--pink); transform:translateY(-2px); box-shadow:0 6px 14px rgba(0,0,0,.12);}
+.choice.active, .btn-row button.active{
+  background:linear-gradient(135deg,var(--pink),var(--pink2));
+  border-color:transparent; color:#fff;
+  box-shadow:0 8px 18px rgba(0,0,0,.22); transform:translateY(-1px);
+}
+
+/* Group chips */
+.dir-prev{ font-weight:700; letter-spacing:1px; }
+.group-actions{ display:inline-flex; gap:6px; margin-left:auto; }
+.mini{ font-family:inherit; font-size:.72rem; font-weight:700; color:var(--muted); background:var(--chip-bg); border:1.5px solid var(--chip-border); border-radius:999px; padding:3px 11px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.mini:hover{ color:var(--pink); border-color:var(--pink); }
+#groupList{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+.chip{
+  padding:8px 13px; border:2px solid var(--chip-border); border-radius:999px; cursor:pointer;
+  font-family:inherit; font-size:.88rem; font-weight:600; color:var(--muted);
+  background:var(--chip-bg); transition:all .16s ease; -webkit-tap-highlight-color:transparent;
+}
+.chip:hover{border-color:var(--pink);}
+.chip.active{ background:var(--pink); border-color:var(--pink); color:#fff; }
+.chip{ display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
+.chip .preview{ display:block; font-size:.82rem; font-weight:600; color:var(--pink); margin-top:2px; letter-spacing:3px; }
+.chip.active .preview{ color:rgba(255,255,255,.88); }
+#troubleBox{ margin-top:16px; background:var(--trouble-box); border:1px solid var(--trouble-border); border-radius:12px; padding:12px 14px; }
+.trouble-settings{ display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:10px; font-size:.85rem; color:var(--muted); font-weight:600; align-items:center; }
+.trouble-settings input{ width:54px; font-family:inherit; font-size:.9rem; font-weight:700; text-align:center; padding:5px 6px; border:1.5px solid var(--trouble-chip-border); border-radius:8px; background:var(--trouble-chip); color:var(--ink); -webkit-appearance:none; appearance:none; }
+.trouble-settings input:focus{ outline:none; border-color:var(--pink); }
+.trouble-head{ display:flex; justify-content:space-between; align-items:center; font-weight:700; color:var(--ink); }
+#clearTrouble{ border:none; background:none; color:var(--pink); font-weight:700; cursor:pointer; font-family:inherit; }
+.trouble-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.trouble-chip{ display:flex; align-items:center; gap:7px; padding:7px 11px; border-radius:10px; background:var(--trouble-chip); cursor:pointer; border:1px solid var(--trouble-chip-border); }
+.trouble-chip:hover{border-color:var(--pink);}
+.trouble-chip .k{ font-size:1.35rem; font-weight:700; color:var(--ink); }
+.trouble-chip .r{ color:var(--muted); font-size:.82rem; font-weight:600; }
+.trouble-chip .w{ color:var(--no); font-size:.7rem; font-weight:800; }
+.trouble-chip .s{ color:var(--ok); font-size:.75rem; font-weight:800; }
+#troubleEmpty{ color:var(--muted); font-size:.88rem; margin-top:6px; }
+
+/* ---- Theme picker ---- */
+.haptic-row{ display:flex; align-items:center; gap:12px; margin-top:12px; font-weight:700; color:var(--ink); }
+.haptic-title{ white-space:nowrap; }
+.haptic-val{ min-width:54px; text-align:right; color:var(--pink); font-variant-numeric:tabular-nums; }
+input[type=range]{ -webkit-appearance:none; appearance:none; flex:1; height:8px; border-radius:99px; background:var(--bar-bg); box-shadow:inset 0 0 0 1px rgba(120,120,130,.5); outline:none; }
+input[type=range]::-moz-range-track{ height:8px; border-radius:99px; background:var(--bar-bg); box-shadow:inset 0 0 0 1px rgba(120,120,130,.5); }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:22px; height:22px; border-radius:50%; background:var(--pink); border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.3); cursor:pointer; }
+input[type=range]::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:var(--pink); border:2px solid #fff; cursor:pointer; }
+#kanaControls{ margin-top:20px; }
+#kanjiControls{ margin-top:20px; }
+.kanji-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:10px; margin-top:6px; max-height:330px; overflow-y:auto; padding-right:2px; }
+.kbox{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:10px 6px; border:2px solid var(--chip-border); border-radius:12px; background:var(--chip-bg); cursor:pointer; font-family:inherit; -webkit-tap-highlight-color:transparent; transition:all .14s ease; }
+.kbox .kc{ font-size:1.7rem; font-weight:800; color:var(--ink); line-height:1.1; }
+.kbox .kr{ font-size:.72rem; font-weight:700; color:var(--pink); }
+.kbox .km{ font-size:.68rem; color:var(--muted); text-align:center; line-height:1.1; }
+.kbox:hover{ border-color:var(--pink); }
+.kbox.active{ border-color:var(--pink); background:var(--pink); }
+.kbox.active .kc, .kbox.active .kr, .kbox.active .km{ color:#fff; }
+.theme-picker{ margin-top:22px; border-top:1px dashed var(--btn-border); padding-top:16px; }
+.theme-label{ display:flex; align-items:center; gap:8px; font-weight:700; color:var(--ink); }
+.theme-swatches{ display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; }
+.swatch{ display:flex; flex-direction:column; align-items:center; gap:6px; border:none; background:none; cursor:pointer; font-family:inherit; font-size:.7rem; font-weight:700; color:var(--muted); padding:0; }
+.swatch .dot{ width:40px; height:40px; border-radius:50%; border:2px solid var(--btn-border); transition:all .15s ease; }
+.swatch.active .dot{ border-color:var(--pink); box-shadow:0 0 0 3px rgba(128,128,128,.28); transform:scale(1.08); }
+.swatch.active{ color:var(--ink); }
+
+/* ---- Primary buttons ---- */
+.primary{
+  width:100%; margin-top:22px; padding:15px; font-family:inherit; font-size:1.1rem; font-weight:800;
+  border:none; border-radius:14px; cursor:pointer; color:#fff; letter-spacing:1px;
+  background:linear-gradient(135deg,var(--pink),var(--pink-dark));
+  box-shadow:0 12px 26px rgba(0,0,0,.28); transition:all .17s ease;
+}
+.primary:hover{ transform:translateY(-2px); box-shadow:0 16px 32px rgba(0,0,0,.34);}
+.primary:active{ transform:translateY(0);}
+.primary:disabled{ background:var(--muted); box-shadow:none; cursor:not-allowed; opacity:.55;}
+.secondary{
+  width:100%; margin-top:10px; padding:13px; font-family:inherit; font-size:1rem; font-weight:700;
+  border:2px solid var(--btn-border); border-radius:14px; background:var(--secondary-bg); color:var(--muted); cursor:pointer; transition:all .16s;
+}
+.secondary:hover{ border-color:var(--pink); color:var(--pink);}
+.action-bar{ position:fixed; left:0; right:0; bottom:0; z-index:30; display:flex; gap:12px;
+  justify-content:center; padding:12px 16px; background:linear-gradient(0deg, rgba(0,0,0,.42), transparent); }
+.act{ border:none; border-radius:999px; padding:11px 22px; font-family:inherit; font-weight:700; cursor:pointer; font-size:.9rem; }
+.act-abandon{ color:#fff; background:rgba(240,69,92,.90); box-shadow:0 4px 14px rgba(0,0,0,.3); }
+.act-finish{ color:#fff; background:rgba(52,203,123,.92); box-shadow:0 4px 14px rgba(0,0,0,.3); }
+
+/* ---- Quiz ---- */
+.quiz-head{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.quiz-bar{ flex:1; height:8px; background:var(--bar-bg); border-radius:99px; overflow:hidden; }
+.quiz-bar > span{ display:block; height:100%; background:linear-gradient(90deg,var(--pink),var(--pink2)); width:0; border-radius:99px; transition:width .3s ease;}
+.q-meta{ font-weight:700; color:var(--muted); font-size:.9rem; white-space:nowrap;}
+
+.card-prompt{
+  background:linear-gradient(150deg,var(--prompt-a),var(--prompt-b)); border-radius:18px; padding:34px 16px; text-align:center;
+  box-shadow:inset 0 1px 0 #ffffff33, 0 12px 30px rgba(0,0,0,.25);
+  margin-bottom:20px; border:1px solid var(--prompt-border); transition:background .4s ease;
+}
+.prompt-char{ color:var(--prompt-char); font-size:5.2rem; font-weight:700; height:5.72rem; line-height:5.72rem; text-shadow:0 6px 24px rgba(0,0,0,.4); white-space:nowrap; overflow:hidden; max-width:100%; margin:0 auto; }
+.feedback{ overflow-wrap:anywhere; }
+.choices button{ overflow-wrap:anywhere; }
+.kbox .km{ overflow-wrap:anywhere; }
+.prompt-hint{ overflow-wrap:anywhere; }
+.prompt-hint{ color:var(--prompt-hint); font-size:1.05rem; letter-spacing:1px; margin-top:12px; font-weight:700; min-height:2.6em; display:flex; align-items:center; justify-content:center; }
+
+.choices{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.choices button{
+  padding:18px 10px; font-family:inherit; font-size:1.25rem; font-weight:700; color:var(--ink);
+  border:2px solid var(--choice-border); border-radius:14px; background:var(--choice-bg); cursor:pointer;
+  transition:all .16s ease; -webkit-tap-highlight-color:transparent; box-shadow:0 3px 8px var(--btn-shadow);
+}
+.choices button:hover:not(:disabled){ border-color:var(--pink); transform:translateY(-2px);}
+.choices button.correct{ background:var(--ok); border-color:var(--ok); color:#fff; animation:shake .3s ease;}
+.choices button.wrong{ background:var(--no); border-color:var(--no); color:#fff; animation:shake .3s ease;}
+.choices button:disabled{ cursor:default; opacity:.92;}
+.single{ grid-template-columns:1fr 1fr; }
+.grade{ padding:22px 12px; font-family:inherit; font-size:1.15rem; font-weight:800; border:none; border-radius:14px; cursor:pointer; color:#fff; transition:all .15s ease; }
+.grade-yes{ background:linear-gradient(135deg,#2fbf71,#34c77b); box-shadow:0 8px 18px rgba(52,203,123,.35); }
+.grade-yes:hover{ transform:translateY(-2px); }
+.grade-no{ background:linear-gradient(135deg,#e5383d,#f0455c); box-shadow:0 8px 18px rgba(240,69,92,.35); }
+.grade-no:hover{ transform:translateY(-2px); }
+.grade:disabled{ opacity:.55; transform:none; cursor:default; }
+.choices .typing-wrap{ grid-column:1/-1; display:flex; gap:10px; }
+.typed-input{ flex:1; min-width:0; font-family:inherit; font-size:1.3rem; font-weight:700; padding:15px 16px; border:2px solid var(--choice-border); border-radius:14px; background:var(--typed-bg); color:var(--ink); outline:none; }
+.typed-input:focus{ border-color:var(--pink); box-shadow:0 0 0 3px rgba(128,128,128,.22); }
+.typed-input::placeholder{ color:var(--muted); }
+.typed-input:disabled{ background:var(--typed-off-bg); color:var(--muted); }
+.typed-check{ padding:15px 22px; font-family:inherit; font-size:1.05rem; font-weight:800; border:none; border-radius:14px; cursor:pointer; color:#fff; background:linear-gradient(135deg,var(--pink),var(--pink-dark)); box-shadow:0 8px 18px rgba(0,0,0,.22); }
+.typed-check:disabled{ opacity:.55; cursor:default; }
+
+.feedback{ text-align:center; margin-top:16px; font-size:1.15rem; font-weight:800; min-height:28px; transition:all .2s;}
+.feedback.ok{ color:var(--ok);}
+.feedback.no{ color:var(--no);}
+
+/* Results */
+.ring{ width:150px;height:150px;border-radius:50%; margin:0 auto 16px; position:relative;
+  background:conic-gradient(var(--pink) calc(var(--p) * 1%), var(--ring-track) 0);
+  display:flex;align-items:center;justify-content:center; box-shadow:0 12px 30px rgba(0,0,0,.18);}
+.ring::before{ content:""; position:absolute; inset:12px; background:var(--ring-inner); border-radius:50%;}
+.ring-in{ position:relative; z-index:2; text-align:center;}
+.ring-pct{ font-size:2.2rem; font-weight:800; color:var(--ink); line-height:1;}
+.ring-sub{ font-size:.8rem; color:var(--muted); font-weight:600;}
+.verdict{ font-size:2rem; margin-bottom:6px;}
+#resultText{ text-align:center; color:var(--muted); font-weight:600; font-size:1.05rem;}
+#speedResult, #bestStreak{ text-align:center; color:var(--muted); font-weight:600; font-size:.98rem; margin-top:4px;}
+@keyframes shake{ 20%,80%{transform:translateX(-2px);} 40%,60%{transform:translateX(2px);} }
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<div id="petals"></div>
+
+<div class="content">
+  <header>
+    <div class="torii">⛩️</div>
+    <h1>Kana Quiz</h1>
+    <p class="subtitle">Hiragana &amp; Katakana</p>
+  </header>
+
+  <section class="panel" id="setup">
+    <label class="big-label"><span class="emoji">📚</span> Deck</label>
+    <div class="btn-row" id="deckRow">
+      <button type="button" data-val="kana" class="choice active">Kana</button>
+      <button type="button" data-val="kanji" class="choice">漢 Kanji</button>
+      <button type="button" data-val="compound" class="choice">🔗 Compounds</button>
+    </div>
+
+    <div id="kanaControls">
+    <label class="big-label"><span class="emoji">🗾</span> Syllabary</label>
+    <div class="btn-row" id="syllabaryRow">
+      <button type="button" data-val="hiragana" class="choice active">Hiragana</button>
+      <button type="button" data-val="katakana" class="choice">Katakana</button>
+      <button type="button" data-val="both" class="choice">Both</button>
+    </div>
+
+    <label class="big-label"><span class="emoji">🔄</span> Direction</label>
+    <div class="btn-row" id="directionRow">
+      <button type="button" data-val="romaji" class="choice"><span class="dir-prev" id="dirRomaji">ka ➜ か</span></button>
+      <button type="button" data-val="kana" class="choice active"><span class="dir-prev" id="dirKana">か ➜ ka</span></button>
+      <button type="button" data-val="type" class="choice">⌨ Type romaji</button>
+      <button type="button" data-val="listen" class="choice">🔊 Listen</button>
+    </div>
+
+    <label class="big-label"><span class="emoji">🎯</span> Groups <span class="group-actions">
+      <button type="button" id="selAll" class="mini">All</button>
+      <button type="button" id="selBasic" class="mini">Basic</button>
+      <button type="button" id="selDakuten" class="mini">Dakuten</button>
+      <button type="button" id="selNone" class="mini">None</button>
+    </span></label>
+    <div id="groupList"></div>
+
+    <label class="big-label"><span class="emoji">🧭</span> Focus</label>
+    <div class="btn-row" id="focusRow">
+      <button type="button" data-val="groups" class="choice active">Selected groups</button>
+      <button type="button" data-val="trouble" class="choice">😣 Trouble only</button>
+      <button type="button" data-val="similar" class="choice">🧿 Similar lookalikes</button>
+      <button type="button" data-val="noguess" class="choice">🎓 No Guess</button>
+      <button type="button" data-val="combos" class="choice">🔤 Combos (きゃ)</button>
+    </div>
+
+    <div id="troubleBox">
+      <div class="trouble-head"><span>My trouble symbols</span><button type="button" id="clearTrouble">Clear all</button></div>
+      <div class="trouble-settings">
+        <span>Add after <input type="number" id="tAdd" min="1" max="15" inputmode="numeric" value="3"> misses</span>
+        <span>Clear after <input type="number" id="tClear" min="1" max="30" inputmode="numeric" value="6"> correct in a row</span>
+      </div>
+      <div id="troubleList" class="trouble-list"></div>
+    </div>
+    </div><!-- /kanaControls -->
+
+    <div id="kanjiControls" class="hidden">
+      <label class="big-label"><span class="emoji">🔄</span> Direction</label>
+      <div class="btn-row" id="kanjiDirRow">
+        <button type="button" data-val="mean2k" class="choice active">meaning ➜ 漢</button>
+        <button type="button" data-val="k2mean" class="choice">漢 ➜ meaning</button>
+        <button type="button" data-val="k2read" class="choice">漢 ➜ reading</button>
+        <button type="button" data-val="listen" class="choice">🔊 Listen</button>
+      </div>
+
+      <label class="big-label"><span class="emoji">⏭️</span> Auto-advance</label>
+      <div class="btn-row" id="wordAutoRow">
+        <button type="button" data-val="on" class="choice active">On</button>
+        <button type="button" data-val="off" class="choice">Off</button>
+      </div>
+
+      <label class="big-label"><span class="emoji">🎯</span> <span id="kanjiLabelText">Kanji to learn</span> <span class="group-actions">
+        <button type="button" id="kAll" class="mini">All</button>
+        <button type="button" id="kNone" class="mini">None</button>
+      </span></label>
+      <div class="btn-row" id="kanjiSectionRow" style="margin-bottom:12px">
+        <button type="button" data-val="basic" class="choice active">Basic</button>
+        <button type="button" data-val="intermediate" class="choice">Intermediate</button>
+        <button type="button" data-val="advanced" class="choice">Advanced</button>
+      </div>
+      <div id="kanjiGrid" class="kanji-grid"></div>
+    </div>
+
+    <label class="big-label"><span class="emoji">🔢</span> Number of questions</label>
+    <div class="btn-row" id="countRow">
+      <button type="button" data-val="5">5</button>
+      <button type="button" data-val="10">10</button>
+      <button type="button" data-val="15">15</button>
+      <button type="button" data-val="20" class="active">20</button>
+      <button type="button" data-val="30">30</button>
+      <button type="button" data-val="50">50</button>
+      <button type="button" data-val="100">100</button>
+      <button type="button" data-val="200">200</button>
+      <button type="button" data-val="500">500</button>
+      <button type="button" data-val="1000">1000</button>
+      <button type="button" data-val="all">All</button>
+      <button type="button" data-val="infinite">∞ Infinite</button>
+    </div>
+
+    <button type="button" id="startBtn" class="primary">▶&nbsp; Start Quiz</button>
+
+    <label class="big-label"><span class="emoji">🔔</span> Feedback</label>
+    <div class="btn-row" id="feedbackRow">
+      <button type="button" data-fb="audio" class="choice">🔊 Audio</button>
+    </div>
+    <div class="haptic-row">
+      <span class="haptic-title">📳 Haptics</span>
+      <input type="range" id="hapticSlider" min="0" max="160" step="5" value="30">
+      <span class="haptic-val" id="hapticVal">30 ms</span>
+    </div>
+
+    <div class="theme-picker">
+      <span class="theme-label"><span class="emoji">🎨</span> Theme</span>
+      <div class="theme-swatches" id="themeSwatches"></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="quiz">
+    <div class="quiz-head">
+      <div class="quiz-bar"><span id="barFill"></span></div>
+      <span class="q-meta" id="progress">0 / 0</span>
+      <span class="q-meta" id="streak">🔥 0</span>
+      <span class="q-meta" id="speed">⚡ 0</span>
+      <span class="q-meta" id="score">0</span>
+    </div>
+    <div class="card-prompt">
+      <div id="question" class="prompt-char">?</div>
+      <div class="prompt-hint" id="hint">Select the answer</div>
+    </div>
+    <div id="answerChoices" class="choices"></div>
+    <div id="feedback" class="feedback"></div>
+    <button type="button" id="nextBtn" class="primary hidden">Next ➜</button>
+    <button type="button" id="undoNG" class="secondary hidden">↩&nbsp; Undo</button>
+  </section>
+
+  <section class="panel hidden" id="results">
+    <div class="ring" id="ring">
+      <div class="ring-in">
+        <div class="ring-pct" id="ringPct">0%</div>
+        <div class="ring-sub">accuracy</div>
+      </div>
+    </div>
+    <div class="verdict" id="verdict">🌸</div>
+    <p id="resultText"></p>
+    <p id="speedResult"></p>
+    <p id="bestStreak"></p>
+    <button type="button" id="restartBtn" class="primary">↻&nbsp; Quiz Again</button>
+    <button type="button" id="settingsBtn" class="secondary">⚙&nbsp; Change Settings</button>
+  </section>
+</div>
+
+<div id="actionBar" class="action-bar hidden">
+  <button type="button" id="endInfinity" class="act act-finish hidden">🏁 Finish</button>
+  <button type="button" id="abandonBtn" class="act act-abandon">✖ Abandon</button>
+</div>
+
+<script>
+/* ============ Kana data ============ */
+const HIRAGANA = {
+  a:"あ",i:"い",u:"う",e:"え",o:"お",
+  ka:"か",ki:"き",ku:"く",ke:"け",ko:"こ",
+  sa:"さ",shi:"し",su:"す",se:"せ",so:"そ",
+  ta:"た",chi:"ち",tsu:"つ",te:"て",to:"と",
+  na:"な",ni:"に",nu:"ぬ",ne:"ね",no:"の",
+  ha:"は",hi:"ひ",fu:"ふ",he:"へ",ho:"ほ",
+  ma:"ま",mi:"み",mu:"む",me:"め",mo:"も",
+  ya:"や",yu:"ゆ",yo:"よ",
+  ra:"ら",ri:"り",ru:"る",re:"れ",ro:"ろ",
+  wa:"わ",wo:"を",n:"ん",
+  ga:"が",gi:"ぎ",gu:"ぐ",ge:"げ",go:"ご",
+  za:"ざ",ji:"じ",zu:"ず",ze:"ぜ",zo:"ぞ",
+  da:"だ",dji:"ぢ",dzu:"づ",de:"で",do:"ど",
+  ba:"ば",bi:"び",bu:"ぶ",be:"べ",bo:"ぼ",
+  pa:"ぱ",pi:"ぴ",pu:"ぷ",pe:"ぺ",po:"ぽ"
+};
+const KATAKANA = {
+  a:"ア",i:"イ",u:"ウ",e:"エ",o:"オ",
+  ka:"カ",ki:"キ",ku:"ク",ke:"ケ",ko:"コ",
+  sa:"サ",shi:"シ",su:"ス",se:"セ",so:"ソ",
+  ta:"タ",chi:"チ",tsu:"ツ",te:"テ",to:"ト",
+  na:"ナ",ni:"ニ",nu:"ヌ",ne:"ネ",no:"ノ",
+  ha:"ハ",hi:"ヒ",fu:"フ",he:"ヘ",ho:"ホ",
+  ma:"マ",mi:"ミ",mu:"ム",me:"メ",mo:"モ",
+  ya:"ヤ",yu:"ユ",yo:"ヨ",
+  ra:"ラ",ri:"リ",ru:"ル",re:"レ",ro:"ロ",
+  wa:"ワ",wo:"ヲ",n:"ン",
+  ga:"ガ",gi:"ギ",gu:"グ",ge:"ゲ",go:"ゴ",
+  za:"ザ",ji:"ジ",zu:"ズ",ze:"ゼ",zo:"ゾ",
+  da:"ダ",dji:"ヂ",dzu:"ヅ",de:"デ",do:"ド",
+  ba:"バ",bi:"ビ",bu:"ブ",be:"ベ",bo:"ボ",
+  pa:"パ",pi:"ピ",pu:"プ",pe:"ペ",po:"ポ"
+};
+
+/* Combination kana (base + small ゃゅょ) */
+const HCOMBO = {
+  kya:"きゃ",kyu:"きゅ",kyo:"きょ",
+  sha:"しゃ",shu:"しゅ",sho:"しょ",
+  cha:"ちゃ",chu:"ちゅ",cho:"ちょ",
+  nya:"にゃ",nyu:"にゅ",nyo:"にょ",
+  hya:"ひゃ",hyu:"ひゅ",hyo:"ひょ",
+  mya:"みゃ",myu:"みゅ",myo:"みょ",
+  rya:"りゃ",ryu:"りゅ",ryo:"りょ",
+  gya:"ぎゃ",gyu:"ぎゅ",gyo:"ぎょ",
+  ja:"じゃ",ju:"じゅ",jo:"じょ",
+  bya:"びゃ",byu:"びゅ",byo:"びょ",
+  pya:"ぴゃ",pyu:"ぴゅ",pyo:"ぴょ"
+};
+const KCOMBO = {
+  kya:"キャ",kyu:"キュ",kyo:"キョ",
+  sha:"シャ",shu:"シュ",sho:"ショ",
+  cha:"チャ",chu:"チュ",cho:"チョ",
+  nya:"ニャ",nyu:"ニュ",nyo:"ニョ",
+  hya:"ヒャ",hyu:"ヒュ",hyo:"ヒョ",
+  mya:"ミャ",myu:"ミュ",myo:"ミョ",
+  rya:"リャ",ryu:"リュ",ryo:"リョ",
+  gya:"ギャ",gyu:"ギュ",gyo:"ギョ",
+  ja:"ジャ",ju:"ジュ",jo:"ジョ",
+  bya:"ビャ",byu:"ビュ",byo:"ビョ",
+  pya:"ピャ",pyu:"ピュ",pyo:"ピョ"
+};
+/* merged lookups (base + combos) */
+const HIRA_ALL = Object.assign({}, HIRAGANA, HCOMBO);
+const KATA_ALL = Object.assign({}, KATAKANA, KCOMBO);
+
+/* accepted romaji spellings when typing (kunrei-shiki / alternatives) */
+const ROMAJI_ALIASES = {
+  shi:["si"], chi:["ti"], tsu:["tu"], fu:["hu"], ji:["zi"],
+  dji:["di","ji"], dzu:["du","zu"], wo:["o"], n:["nn"],
+  sha:["sya"], shu:["syu"], sho:["syo"],
+  cha:["tya","cya"], chu:["tyu","cyu"], cho:["tyo","cyo"],
+  ja:["zya","jya"], ju:["zyu","jyu"], jo:["zyo","jyo"]
+};
+function acceptsRomaji(canonical, typed){
+  const t=(typed||"").trim().toLowerCase();
+  if(!t) return false;
+  if(t===canonical) return true;
+  return (ROMAJI_ALIASES[canonical]||[]).indexOf(t)>=0;
+}
+
+/* Common kanji taught as words: kanji + common reading (kana/romaji) + meaning */
+const KANJI = [
+  {jp:"山", kana:"やま", romaji:"yama",   mean:"mountain"},
+  {jp:"川", kana:"かわ", romaji:"kawa",   mean:"river"},
+  {jp:"火", kana:"ひ",   romaji:"hi",     mean:"fire"},
+  {jp:"水", kana:"みず", romaji:"mizu",   mean:"water"},
+  {jp:"木", kana:"き",   romaji:"ki",     mean:"tree"},
+  {jp:"金", kana:"かね", romaji:"kane",   mean:"money"},
+  {jp:"土", kana:"つち", romaji:"tsuchi", mean:"soil"},
+  {jp:"人", kana:"ひと", romaji:"hito",   mean:"person"},
+  {jp:"男", kana:"おとこ", romaji:"otoko", mean:"man"},
+  {jp:"女", kana:"おんな", romaji:"onna",  mean:"woman"},
+  {jp:"子", kana:"こ",   romaji:"ko",     mean:"child"},
+  {jp:"犬", kana:"いぬ", romaji:"inu",    mean:"dog"},
+  {jp:"猫", kana:"ねこ", romaji:"neko",   mean:"cat"},
+  {jp:"鳥", kana:"とり", romaji:"tori",   mean:"bird"},
+  {jp:"魚", kana:"さかな", romaji:"sakana", mean:"fish"},
+  {jp:"馬", kana:"うま", romaji:"uma",    mean:"horse"},
+  {jp:"目", kana:"め",   romaji:"me",     mean:"eye"},
+  {jp:"耳", kana:"みみ", romaji:"mimi",   mean:"ear"},
+  {jp:"口", kana:"くち", romaji:"kuchi",  mean:"mouth"},
+  {jp:"手", kana:"て",   romaji:"te",     mean:"hand"},
+  {jp:"足", kana:"あし", romaji:"ashi",   mean:"foot"},
+  {jp:"力", kana:"ちから", romaji:"chikara", mean:"power"},
+  {jp:"心", kana:"こころ", romaji:"kokoro", mean:"heart"},
+  {jp:"空", kana:"そら", romaji:"sora",   mean:"sky"},
+  {jp:"海", kana:"うみ", romaji:"umi",    mean:"sea"},
+  {jp:"花", kana:"はな", romaji:"hana",   mean:"flower"},
+  {jp:"草", kana:"くさ", romaji:"kusa",   mean:"grass"},
+  {jp:"石", kana:"いし", romaji:"ishi",   mean:"stone"},
+  {jp:"車", kana:"くるま", romaji:"kuruma", mean:"car"},
+  {jp:"家", kana:"いえ", romaji:"ie",     mean:"house"},
+  {jp:"道", kana:"みち", romaji:"michi",  mean:"road"},
+  {jp:"町", kana:"まち", romaji:"machi",  mean:"town"},
+  {jp:"国", kana:"くに", romaji:"kuni",   mean:"country"},
+  {jp:"上", kana:"うえ", romaji:"ue",     mean:"above"},
+  {jp:"下", kana:"した", romaji:"shita",  mean:"below"},
+  {jp:"中", kana:"なか", romaji:"naka",   mean:"inside"},
+  {jp:"前", kana:"まえ", romaji:"mae",    mean:"front"},
+  {jp:"後", kana:"あと", romaji:"ato",    mean:"after"},
+  {jp:"右", kana:"みぎ", romaji:"migi",   mean:"right"},
+  {jp:"左", kana:"ひだり", romaji:"hidari", mean:"left"},
+  {jp:"白", kana:"しろ", romaji:"shiro",  mean:"white"},
+  {jp:"黒", kana:"くろ", romaji:"kuro",   mean:"black"},
+  {jp:"赤", kana:"あか", romaji:"aka",    mean:"red"},
+  {jp:"青", kana:"あお", romaji:"ao",     mean:"blue"},
+  {jp:"朝", kana:"あさ", romaji:"asa",    mean:"morning"},
+  {jp:"夜", kana:"よる", romaji:"yoru",   mean:"night"},
+  {jp:"春", kana:"はる", romaji:"haru",   mean:"spring"},
+  {jp:"夏", kana:"なつ", romaji:"natsu",  mean:"summer"},
+  {jp:"秋", kana:"あき", romaji:"aki",    mean:"autumn"},
+  {jp:"冬", kana:"ふゆ", romaji:"fuyu",   mean:"winter"},
+  {jp:"雨", kana:"あめ", romaji:"ame",    mean:"rain"},
+  {jp:"雪", kana:"ゆき", romaji:"yuki",   mean:"snow"},
+  {jp:"風", kana:"かぜ", romaji:"kaze",   mean:"wind"},
+  {jp:"音", kana:"おと", romaji:"oto",    mean:"sound"},
+  {jp:"声", kana:"こえ", romaji:"koe",    mean:"voice"},
+  /* ---- expanded set ---- */
+  {jp:"一", kana:"いち", romaji:"ichi", mean:"one"},
+  {jp:"二", kana:"に", romaji:"ni", mean:"two"},
+  {jp:"三", kana:"さん", romaji:"san", mean:"three"},
+  {jp:"四", kana:"よん", romaji:"yon", mean:"four"},
+  {jp:"五", kana:"ご", romaji:"go", mean:"five"},
+  {jp:"六", kana:"ろく", romaji:"roku", mean:"six"},
+  {jp:"七", kana:"なな", romaji:"nana", mean:"seven"},
+  {jp:"八", kana:"はち", romaji:"hachi", mean:"eight"},
+  {jp:"九", kana:"きゅう", romaji:"kyuu", mean:"nine"},
+  {jp:"十", kana:"じゅう", romaji:"juu", mean:"ten"},
+  {jp:"百", kana:"ひゃく", romaji:"hyaku", mean:"hundred"},
+  {jp:"千", kana:"せん", romaji:"sen", mean:"thousand"},
+  {jp:"万", kana:"まん", romaji:"man", mean:"ten thousand"},
+  {jp:"円", kana:"えん", romaji:"en", mean:"yen"},
+  {jp:"日", kana:"ひ", romaji:"hi", mean:"day"},
+  {jp:"月", kana:"つき", romaji:"tsuki", mean:"moon"},
+  {jp:"年", kana:"とし", romaji:"toshi", mean:"year"},
+  {jp:"今", kana:"いま", romaji:"ima", mean:"now"},
+  {jp:"田", kana:"た", romaji:"ta", mean:"rice field"},
+  {jp:"林", kana:"はやし", romaji:"hayashi", mean:"woods"},
+  {jp:"森", kana:"もり", romaji:"mori", mean:"forest"},
+  {jp:"竹", kana:"たけ", romaji:"take", mean:"bamboo"},
+  {jp:"虫", kana:"むし", romaji:"mushi", mean:"insect"},
+  {jp:"本", kana:"ほん", romaji:"hon", mean:"book"},
+  {jp:"紙", kana:"かみ", romaji:"kami", mean:"paper"},
+  {jp:"名", kana:"な", romaji:"na", mean:"name"},
+  {jp:"首", kana:"くび", romaji:"kubi", mean:"neck"},
+  {jp:"顔", kana:"かお", romaji:"kao", mean:"face"},
+  {jp:"頭", kana:"あたま", romaji:"atama", mean:"head"},
+  {jp:"体", kana:"からだ", romaji:"karada", mean:"body"},
+  {jp:"歯", kana:"は", romaji:"ha", mean:"tooth"},
+  {jp:"指", kana:"ゆび", romaji:"yubi", mean:"finger"},
+  {jp:"数", kana:"かず", romaji:"kazu", mean:"number"},
+  {jp:"時", kana:"とき", romaji:"toki", mean:"time"},
+  {jp:"週", kana:"しゅう", romaji:"shuu", mean:"week"},
+  {jp:"分", kana:"ぶん", romaji:"bun", mean:"minute"},
+  {jp:"貝", kana:"かい", romaji:"kai", mean:"shellfish"},
+  {jp:"羽", kana:"はね", romaji:"hane", mean:"feather"},
+  {jp:"骨", kana:"ほね", romaji:"hone", mean:"bone"},
+  {jp:"血", kana:"ち", romaji:"chi", mean:"blood"},
+  {jp:"字", kana:"じ", romaji:"ji", mean:"character"},
+  {jp:"糸", kana:"いと", romaji:"ito", mean:"thread"},
+  {jp:"服", kana:"ふく", romaji:"fuku", mean:"clothes"},
+  {jp:"靴", kana:"くつ", romaji:"kutsu", mean:"shoes"},
+  {jp:"傘", kana:"かさ", romaji:"kasa", mean:"umbrella"},
+  {jp:"机", kana:"つくえ", romaji:"tsukue", mean:"desk"},
+  {jp:"窓", kana:"まど", romaji:"mado", mean:"window"},
+  {jp:"戸", kana:"と", romaji:"to", mean:"door"},
+  {jp:"店", kana:"みせ", romaji:"mise", mean:"shop"},
+  {jp:"駅", kana:"えき", romaji:"eki", mean:"station"},
+  {jp:"橋", kana:"はし", romaji:"hashi", mean:"bridge"},
+  {jp:"池", kana:"いけ", romaji:"ike", mean:"pond"},
+  {jp:"島", kana:"しま", romaji:"shima", mean:"island"},
+  {jp:"谷", kana:"たに", romaji:"tani", mean:"valley"},
+  {jp:"岩", kana:"いわ", romaji:"iwa", mean:"rock"},
+  {jp:"砂", kana:"すな", romaji:"suna", mean:"sand"},
+  {jp:"星", kana:"ほし", romaji:"hoshi", mean:"star"},
+  {jp:"雲", kana:"くも", romaji:"kumo", mean:"cloud"},
+  {jp:"光", kana:"ひかり", romaji:"hikari", mean:"light"},
+  {jp:"色", kana:"いろ", romaji:"iro", mean:"color"},
+  {jp:"絵", kana:"え", romaji:"e", mean:"picture"},
+  {jp:"歌", kana:"うた", romaji:"uta", mean:"song"},
+  {jp:"話", kana:"はなし", romaji:"hanashi", mean:"talk"},
+  {jp:"物", kana:"もの", romaji:"mono", mean:"thing"},
+  {jp:"事", kana:"こと", romaji:"koto", mean:"matter"},
+  {jp:"所", kana:"ところ", romaji:"tokoro", mean:"place"},
+  {jp:"葉", kana:"は", romaji:"ha", mean:"leaf"},
+  {jp:"根", kana:"ね", romaji:"ne", mean:"root"},
+  {jp:"種", kana:"たね", romaji:"tane", mean:"seed"},
+  {jp:"米", kana:"こめ", romaji:"kome", mean:"rice"},
+  {jp:"肉", kana:"にく", romaji:"niku", mean:"meat"},
+  {jp:"茶", kana:"ちゃ", romaji:"cha", mean:"tea"},
+  {jp:"酒", kana:"さけ", romaji:"sake", mean:"alcohol"},
+  {jp:"塩", kana:"しお", romaji:"shio", mean:"salt"},
+  {jp:"油", kana:"あぶら", romaji:"abura", mean:"oil"},
+  {jp:"味", kana:"あじ", romaji:"aji", mean:"taste"},
+  {jp:"皿", kana:"さら", romaji:"sara", mean:"plate"},
+  {jp:"箱", kana:"はこ", romaji:"hako", mean:"box"},
+  {jp:"袋", kana:"ふくろ", romaji:"fukuro", mean:"bag"},
+  {jp:"針", kana:"はり", romaji:"hari", mean:"needle"},
+  {jp:"刀", kana:"かたな", romaji:"katana", mean:"sword"},
+  {jp:"玉", kana:"たま", romaji:"tama", mean:"ball"},
+  {jp:"村", kana:"むら", romaji:"mura", mean:"village"},
+  {jp:"畑", kana:"はたけ", romaji:"hatake", mean:"field"},
+  {jp:"港", kana:"みなと", romaji:"minato", mean:"harbor"},
+  {jp:"船", kana:"ふね", romaji:"fune", mean:"ship"},
+  {jp:"寺", kana:"てら", romaji:"tera", mean:"temple"},
+  {jp:"宮", kana:"みや", romaji:"miya", mean:"shrine"},
+  {jp:"神", kana:"かみ", romaji:"kami", mean:"god"},
+  {jp:"王", kana:"おう", romaji:"ou", mean:"king"},
+  {jp:"兄", kana:"あに", romaji:"ani", mean:"older brother"},
+  {jp:"姉", kana:"あね", romaji:"ane", mean:"older sister"},
+  {jp:"弟", kana:"おとうと", romaji:"otouto", mean:"younger brother"},
+  {jp:"妹", kana:"いもうと", romaji:"imouto", mean:"younger sister"},
+  {jp:"親", kana:"おや", romaji:"oya", mean:"parent"},
+  {jp:"友", kana:"とも", romaji:"tomo", mean:"friend"},
+  {jp:"牛", kana:"うし", romaji:"ushi", mean:"cow"},
+  {jp:"羊", kana:"ひつじ", romaji:"hitsuji", mean:"sheep"},
+  {jp:"豚", kana:"ぶた", romaji:"buta", mean:"pig"},
+  {jp:"熊", kana:"くま", romaji:"kuma", mean:"bear"}
+];
+
+/* Difficulty sections (non-overlapping) */
+const KANJI_LEVELS = {
+  basic:["山","川","火","水","木","人","女","子","犬","猫","目","耳","口","手","足","上","下","中","石","白","赤","花",
+         "一","二","三","四","五","六","七","八","九","十","百","千","万","円","日","月","年","今","田","林","森","竹","虫","本","紙","名","首","顔","頭","体","歯","指"],
+  intermediate:["金","土","男","鳥","魚","馬","力","心","空","海","草","車","家","右","左","黒","青","音","声",
+         "数","時","週","分","貝","羽","骨","血","字","糸","服","靴","傘","机","窓","戸","店","駅","橋","池","島","谷","岩","砂","星","雲","光","色","絵","歌","話","物","事","所","葉","根"],
+  advanced:["道","町","国","前","後","朝","夜","春","夏","秋","冬","雨","雪","風",
+         "種","米","肉","茶","酒","塩","油","味","皿","箱","袋","針","刀","玉","村","畑","港","船","寺","宮","神","王","兄","姉","弟","妹","親","友","牛","羊","豚","熊"]
+};
+function kanjiInSection(sec){
+  const set = new Set(KANJI_LEVELS[sec]||[]);
+  return KANJI.filter(k=>set.has(k.jp));
+}
+
+/* Common compound words (multi-kanji) */
+const COMPOUNDS = [
+  {jp:"日本", kana:"にほん", romaji:"nihon", mean:"Japan"},
+  {jp:"日本語", kana:"にほんご", romaji:"nihongo", mean:"Japanese language"},
+  {jp:"日本人", kana:"にほんじん", romaji:"nihonjin", mean:"Japanese person"},
+  {jp:"学校", kana:"がっこう", romaji:"gakkou", mean:"school"},
+  {jp:"先生", kana:"せんせい", romaji:"sensei", mean:"teacher"},
+  {jp:"学生", kana:"がくせい", romaji:"gakusei", mean:"student"},
+  {jp:"友達", kana:"ともだち", romaji:"tomodachi", mean:"friend"},
+  {jp:"家族", kana:"かぞく", romaji:"kazoku", mean:"family"},
+  {jp:"電話", kana:"でんわ", romaji:"denwa", mean:"telephone"},
+  {jp:"電車", kana:"でんしゃ", romaji:"densha", mean:"train"},
+  {jp:"時間", kana:"じかん", romaji:"jikan", mean:"time"},
+  {jp:"今日", kana:"きょう", romaji:"kyou", mean:"today"},
+  {jp:"明日", kana:"あした", romaji:"ashita", mean:"tomorrow"},
+  {jp:"昨日", kana:"きのう", romaji:"kinou", mean:"yesterday"},
+  {jp:"毎日", kana:"まいにち", romaji:"mainichi", mean:"every day"},
+  {jp:"天気", kana:"てんき", romaji:"tenki", mean:"weather"},
+  {jp:"食べ物", kana:"たべもの", romaji:"tabemono", mean:"food"},
+  {jp:"飲み物", kana:"のみもの", romaji:"nomimono", mean:"drink"},
+  {jp:"図書館", kana:"としょかん", romaji:"toshokan", mean:"library"},
+  {jp:"病院", kana:"びょういん", romaji:"byouin", mean:"hospital"},
+  {jp:"銀行", kana:"ぎんこう", romaji:"ginkou", mean:"bank"},
+  {jp:"郵便局", kana:"ゆうびんきょく", romaji:"yuubinkyoku", mean:"post office"},
+  {jp:"会社", kana:"かいしゃ", romaji:"kaisha", mean:"company"},
+  {jp:"仕事", kana:"しごと", romaji:"shigoto", mean:"work"},
+  {jp:"自転車", kana:"じてんしゃ", romaji:"jitensha", mean:"bicycle"},
+  {jp:"飛行機", kana:"ひこうき", romaji:"hikouki", mean:"airplane"},
+  {jp:"空港", kana:"くうこう", romaji:"kuukou", mean:"airport"},
+  {jp:"旅行", kana:"りょこう", romaji:"ryokou", mean:"travel"},
+  {jp:"買い物", kana:"かいもの", romaji:"kaimono", mean:"shopping"},
+  {jp:"映画", kana:"えいが", romaji:"eiga", mean:"movie"},
+  {jp:"音楽", kana:"おんがく", romaji:"ongaku", mean:"music"},
+  {jp:"新聞", kana:"しんぶん", romaji:"shinbun", mean:"newspaper"},
+  {jp:"辞書", kana:"じしょ", romaji:"jisho", mean:"dictionary"},
+  {jp:"手紙", kana:"てがみ", romaji:"tegami", mean:"letter"},
+  {jp:"名前", kana:"なまえ", romaji:"namae", mean:"name"},
+  {jp:"時計", kana:"とけい", romaji:"tokei", mean:"clock"},
+  {jp:"眼鏡", kana:"めがね", romaji:"megane", mean:"glasses"},
+  {jp:"財布", kana:"さいふ", romaji:"saifu", mean:"wallet"},
+  {jp:"電気", kana:"でんき", romaji:"denki", mean:"electricity"},
+  {jp:"台所", kana:"だいどころ", romaji:"daidokoro", mean:"kitchen"},
+  {jp:"部屋", kana:"へや", romaji:"heya", mean:"room"},
+  {jp:"玄関", kana:"げんかん", romaji:"genkan", mean:"entrance"},
+  {jp:"階段", kana:"かいだん", romaji:"kaidan", mean:"stairs"},
+  {jp:"屋根", kana:"やね", romaji:"yane", mean:"roof"},
+  {jp:"海岸", kana:"かいがん", romaji:"kaigan", mean:"coast"},
+  {jp:"山道", kana:"やまみち", romaji:"yamamichi", mean:"mountain path"},
+  {jp:"勉強", kana:"べんきょう", romaji:"benkyou", mean:"study"},
+  {jp:"宿題", kana:"しゅくだい", romaji:"shukudai", mean:"homework"},
+  {jp:"試験", kana:"しけん", romaji:"shiken", mean:"exam"},
+  {jp:"質問", kana:"しつもん", romaji:"shitsumon", mean:"question"},
+  {jp:"言葉", kana:"ことば", romaji:"kotoba", mean:"word"},
+  {jp:"漢字", kana:"かんじ", romaji:"kanji", mean:"kanji"},
+  {jp:"文法", kana:"ぶんぽう", romaji:"bunpou", mean:"grammar"},
+  {jp:"外国", kana:"がいこく", romaji:"gaikoku", mean:"foreign country"},
+  {jp:"英語", kana:"えいご", romaji:"eigo", mean:"English"},
+  {jp:"中国", kana:"ちゅうごく", romaji:"chuugoku", mean:"China"},
+  {jp:"東京", kana:"とうきょう", romaji:"toukyou", mean:"Tokyo"},
+  {jp:"大阪", kana:"おおさか", romaji:"oosaka", mean:"Osaka"},
+  {jp:"京都", kana:"きょうと", romaji:"kyouto", mean:"Kyoto"},
+  {jp:"富士山", kana:"ふじさん", romaji:"fujisan", mean:"Mt. Fuji"},
+  {jp:"温泉", kana:"おんせん", romaji:"onsen", mean:"hot spring"},
+  {jp:"食堂", kana:"しょくどう", romaji:"shokudou", mean:"canteen"},
+  {jp:"喫茶店", kana:"きっさてん", romaji:"kissaten", mean:"coffee shop"},
+  {jp:"本屋", kana:"ほんや", romaji:"honya", mean:"bookstore"},
+  {jp:"花屋", kana:"はなや", romaji:"hanaya", mean:"flower shop"},
+  {jp:"薬局", kana:"やっきょく", romaji:"yakkyoku", mean:"pharmacy"},
+  {jp:"大学", kana:"だいがく", romaji:"daigaku", mean:"university"},
+  {jp:"高校", kana:"こうこう", romaji:"koukou", mean:"high school"},
+  {jp:"動物", kana:"どうぶつ", romaji:"doubutsu", mean:"animal"},
+  {jp:"病気", kana:"びょうき", romaji:"byouki", mean:"illness"},
+  {jp:"元気", kana:"げんき", romaji:"genki", mean:"healthy"},
+  {jp:"気持ち", kana:"きもち", romaji:"kimochi", mean:"feeling"},
+  {jp:"約束", kana:"やくそく", romaji:"yakusoku", mean:"promise"},
+  {jp:"説明", kana:"せつめい", romaji:"setsumei", mean:"explanation"},
+  {jp:"生活", kana:"せいかつ", romaji:"seikatsu", mean:"life"},
+  {jp:"文化", kana:"ぶんか", romaji:"bunka", mean:"culture"},
+  {jp:"歴史", kana:"れきし", romaji:"rekishi", mean:"history"},
+  {jp:"数学", kana:"すうがく", romaji:"suugaku", mean:"math"},
+  {jp:"社会", kana:"しゃかい", romaji:"shakai", mean:"society"},
+  {jp:"世界", kana:"せかい", romaji:"sekai", mean:"world"},
+  {jp:"地図", kana:"ちず", romaji:"chizu", mean:"map"},
+  {jp:"写真", kana:"しゃしん", romaji:"shashin", mean:"photograph"},
+  {jp:"予定", kana:"よてい", romaji:"yotei", mean:"schedule"},
+  {jp:"理由", kana:"りゆう", romaji:"riyuu", mean:"reason"},
+  {jp:"意味", kana:"いみ", romaji:"imi", mean:"meaning"},
+  {jp:"問題", kana:"もんだい", romaji:"mondai", mean:"problem"}
+];
+
+const GROUPS = [
+  ["Vowels",["a","i","u","e","o"]],
+  ["K Kana",["ka","ki","ku","ke","ko"]],
+  ["S Kana",["sa","shi","su","se","so"]],
+  ["T Kana",["ta","chi","tsu","te","to"]],
+  ["N Kana",["na","ni","nu","ne","no"]],
+  ["H Kana",["ha","hi","fu","he","ho"]],
+  ["M Kana",["ma","mi","mu","me","mo"]],
+  ["Y Kana",["ya","yu","yo"]],
+  ["R Kana",["ra","ri","ru","re","ro"]],
+  ["W & N",["wa","wo","n"]],
+  ["G (Dakuten)",["ga","gi","gu","ge","go"]],
+  ["Z (Dakuten)",["za","ji","zu","ze","zo"]],
+  ["D (Dakuten)",["da","dji","dzu","de","do"]],
+  ["B (Dakuten)",["ba","bi","bu","be","bo"]],
+  ["P (Handakuten)",["pa","pi","pu","pe","po"]]
+];
+
+/* ============ State ============ */
+const SK="kana.settings.v1", TK="kana.trouble.v1";
+const state = {
+  syllabary:"hiragana", direction:"kana", focus:"groups",
+  selectedGroups:{ "Vowels":true,"K Kana":true,"S Kana":true,"T Kana":true,"N Kana":true,"H Kana":true,"M Kana":true,"Y Kana":true },
+  questionCount:"20", theme:"sakura", audio:true, hapticMs:30,
+  deck:"kana", kanjiDir:"mean2k", compoundDir:"mean2k", kanjiSel:{}, kanjiSection:"basic", compoundSel:{}, wordAuto:true,
+  troubleAdd:3, troubleClear:6
+};
+function isWordDeck(){ return state.deck==="kanji" || state.deck==="compound"; }
+function wordDir(){ return state.deck==="compound" ? state.compoundDir : state.kanjiDir; }
+function wordItems(){ return state.deck==="compound" ? COMPOUNDS : KANJI; }
+function wordSel(){ return state.deck==="compound" ? state.compoundSel : state.kanjiSel; }
+function wordPool(){ return wordItems().filter(k=> wordSel()[k.jp]!==false); }
+function kanjiPool(){ return wordPool(); }
+function curDir(){ return isWordDeck() ? wordDir() : state.direction; }
+const THEMES=[
+  {id:"sakura",  name:"Sakura",    g:"linear-gradient(135deg,#5a1b3d,#e8698c)", a:"#ff5a8a"},
+  {id:"ocean",   name:"Ocean",     g:"linear-gradient(135deg,#0e5568,#5fc4d6)", a:"#18a6b8"},
+  {id:"sunset",  name:"Sunset",    g:"linear-gradient(135deg,#6b1f3a,#f5a05a)", a:"#ff7a3c"},
+  {id:"forest",  name:"Forest",    g:"linear-gradient(135deg,#154a2e,#7fd06a)", a:"#2fae5a"},
+  {id:"midnight",name:"Midnight",  g:"linear-gradient(135deg,#111a33,#3b5bdb)", a:"#6a8bff"},
+  {id:"rose",    name:"Dark Rose", g:"linear-gradient(135deg,#2e0f2a,#6e2148)", a:"#ff5a8a"}
+];
+function applyTheme(id){
+  state.theme=id;
+  document.body.className = "theme-"+id;
+  document.querySelectorAll("#themeSwatches .swatch").forEach(function(b){
+    b.classList.toggle("active", b.dataset.theme===id);
+  });
+}
+function renderThemeSwatches(){
+  const wrap=document.getElementById("themeSwatches"); if(!wrap) return;
+  wrap.innerHTML="";
+  THEMES.forEach(function(t){
+    const b=document.createElement("button"); b.type="button"; b.className="swatch"; b.dataset.theme=t.id;
+    if(state.theme===t.id) b.classList.add("active");
+    b.innerHTML='<span class="dot" style="background:'+t.g+'"></span><span>'+t.name+'</span>';
+    b.addEventListener("click",function(){ applyTheme(t.id); saveSettings(); });
+    wrap.appendChild(b);
+  });
+}
+let quiz=[], current=0, score=0, answered=false, correctAnswer=null;
+let infinite=false, totalAnswered=0, autoTimer=null;
+let streak=0, bestStreak=0, undoHistory=[], startTime=0, typingWrongTimer=null;
+let trouble={};   // kana -> {romaji, wrong}
+function troubleAddThreshold(){ const v=parseInt(state.troubleAdd,10); return (v>=1?v:3); }
+function troubleClearStreak(){ const v=parseInt(state.troubleClear,10); return (v>=1?v:6); }
+
+function saveSettings(){ try{ localStorage.setItem(SK, JSON.stringify(state)); }catch(e){} }
+function loadSettings(){ try{ const raw=localStorage.getItem(SK); if(raw) Object.assign(state, JSON.parse(raw)); }catch(e){} }
+function saveTrouble(){ try{ localStorage.setItem(TK, JSON.stringify(trouble)); }catch(e){} }
+function loadTrouble(){ try{ const raw=localStorage.getItem(TK); if(raw) trouble=JSON.parse(raw); }catch(e){} }
+
+/* ===== Audio (native TTS bridge) + haptics ===== */
+function bridge(){ return (typeof Native!=="undefined") ? Native : null; }
+function playKana(kana){
+  if(!state.audio || !kana) return;
+  try{ const b=bridge(); if(b && b.speak) b.speak(kana); }catch(e){}
+}
+function buzz(ms){
+  if(!ms || ms<=0) return;
+  try{
+    const b=bridge();
+    if(b && b.vibrate) b.vibrate(""+ms);   // pass as string; int params don't bridge reliably
+    else if(navigator && navigator.vibrate) navigator.vibrate(ms);
+  }catch(e){}
+}
+// feedback buzz uses the user's chosen strength (0 = off)
+function buzzAnswer(correct){
+  const base = state.hapticMs|0;
+  if(base<=0) return;
+  buzz(correct ? base : Math.min(base+40, 350));
+}
+
+/* ============ Helpers ============ */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function allRomaji(){ const k=[]; GROUPS.forEach(g=>k.push(...g[1])); return [...new Set(k)]; }
+function allKanaList(){
+  const out=[];
+  const h=state.syllabary!=="katakana", k=state.syllabary!=="hiragana";
+  if(h) Object.values(HIRA_ALL).forEach(v=>out.push(v));
+  if(k) Object.values(KATA_ALL).forEach(v=>out.push(v));
+  if(!out.length) kanaSets().forEach(set=>Object.values(set).forEach(v=>out.push(v)));
+  return [...new Set(out)];
+}
+
+/* Symbols that look alike and are easy to mix up */
+const CONFUSING = {
+  hiragana:[
+    ["nu","me"],      // ぬ め
+    ["ru","ro"],      // る ろ
+    ["ha","ho"],      // は ほ
+    ["ta","na"],      // た な
+    ["ko","ku"],      // こ く
+    ["u","wo"],       // う を
+    ["ma","mo"]       // ま も
+  ],
+  katakana:[
+    ["shi","tsu"],    // シ ツ
+    ["so","n"],       // ソ ン
+    ["u","wa"],       // ウ ワ
+    ["ka","ko"],      // カ コ
+    ["nu","me"],      // ヌ メ
+    ["ta","na"],      // タ ナ
+    ["se","sa"],      // セ サ
+    ["ri","ru"]       // リ ル
+  ]
+};
+function scriptOf(item){ return HIRAGANA[item.romaji]===item.kana ? 'h' : 'k'; }
+function siblingKeys(key, script){
+  const list = script==='h' ? CONFUSING.hiragana : CONFUSING.katakana;
+  const out=[];
+  list.forEach(g=>{ if(g.includes(key)) g.forEach(k=>{ if(k!==key) out.push(k); }); });
+  return [...new Set(out)];
+}
+function similarValues(item, kanaDir){
+  const script=scriptOf(item);
+  return siblingKeys(item.romaji, script).map(r=> kanaDir? r : (script==='h'? HIRAGANA[r] : KATAKANA[r]));
+}
+function similarPool(){
+  const h=state.syllabary!=="katakana", kk=state.syllabary!=="hiragana";
+  const keys=new Set();
+  if(h) CONFUSING.hiragana.forEach(g=>g.forEach(k=>keys.add(k)));
+  if(kk) CONFUSING.katakana.forEach(g=>g.forEach(k=>keys.add(k)));
+  const out=[];
+  keys.forEach(r=>{
+    if(h&&HIRAGANA[r])out.push({romaji:r,kana:HIRAGANA[r]});
+    if(kk&&KATAKANA[r])out.push({romaji:r,kana:KATAKANA[r]});
+  });
+  return out;
+}
+function buildPool(){
+  const keys=[];
+  GROUPS.forEach(g=>{ if(state.selectedGroups[g[0]]) keys.push(...g[1]); });
+  const pool=[];
+  const h=state.syllabary!=="katakana", k=state.syllabary!=="hiragana";
+  keys.forEach(r=>{ if(h&&HIRAGANA[r])pool.push({romaji:r,kana:HIRAGANA[r]});
+                    if(k&&KATAKANA[r])pool.push({romaji:r,kana:KATAKANA[r]}); });
+  return pool;
+}
+function troublePool(){
+  const h=state.syllabary!=="katakana", kk=state.syllabary!=="hiragana";
+  const out=[];
+  Object.values(trouble).forEach(t=>{
+    if(t.wrong < troubleAddThreshold()) return;
+    const r=t.romaji;
+    if(h&&HIRA_ALL[r])out.push({romaji:r,kana:HIRA_ALL[r]});
+    if(kk&&KATA_ALL[r])out.push({romaji:r,kana:KATA_ALL[r]});
+  });
+  return out;
+}
+function comboPool(){
+  const h=state.syllabary!=="katakana", k=state.syllabary!=="hiragana";
+  const out=[];
+  Object.keys(HCOMBO).forEach(r=>{
+    if(h) out.push({romaji:r, kana:HCOMBO[r]});
+    if(k) out.push({romaji:r, kana:KCOMBO[r]});
+  });
+  return out;
+}
+function activePool(){
+  if(state.focus==="trouble") return troublePool();
+  if(state.focus==="similar") return similarPool();
+  if(state.focus==="combos") return comboPool();
+  return buildPool();
+}
+function previewFor(name){
+  const keys=GROUPS.find(g=>g[0]===name)[1];
+  const chars=[];
+  if(state.syllabary!=="katakana") keys.forEach(r=>{ if(HIRAGANA[r])chars.push(HIRAGANA[r]); });
+  if(state.syllabary!=="hiragana") keys.forEach(r=>{ if(KATAKANA[r])chars.push(KATAKANA[r]); });
+  return chars.slice(0,6).join(" ");
+}
+
+/* ============ Decorative petals ============ */
+(function(){
+  const wrap=document.getElementById("petals");
+  const petalChars=["🌸","💮","✿","❀"];
+  for(let i=0;i<14;i++){
+    const p=document.createElement("span");
+    p.className="petal"; p.textContent=petalChars[i%petalChars.length];
+    p.style.left=(Math.random()*100)+"vw";
+    p.style.animationDuration=(8+Math.random()*9)+"s";
+    p.style.animationDelay=(-Math.random()*12)+"s";
+    p.style.fontSize=(12+Math.random()*12)+"px";
+    wrap.appendChild(p);
+  }
+})();
+
+/* ============ Setup UI ============ */
+function renderGroups(){
+  const c=document.getElementById("groupList"); c.innerHTML="";
+  GROUPS.forEach(([name])=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="chip";
+    if(state.selectedGroups[name])b.classList.add("active");
+    b.innerHTML='<span>'+name+'</span><span class="preview">'+previewFor(name)+'</span>';
+    b.addEventListener("click",function(){
+      state.selectedGroups[name]=!state.selectedGroups[name];
+      b.classList.toggle("active"); updateStartEnabled(); saveSettings();
+    });
+    c.appendChild(b);
+  });
+}
+function updateStartEnabled(){
+  const pool = isWordDeck() ? wordPool() : activePool();
+  document.getElementById("startBtn").disabled = pool.length===0;
+}
+function currentWordList(){
+  return state.deck==="compound" ? COMPOUNDS : kanjiInSection(state.kanjiSection);
+}
+function renderKanjiGrid(){
+  const grid=document.getElementById("kanjiGrid"); if(!grid) return;
+  const sel=wordSel();
+  grid.innerHTML="";
+  currentWordList().forEach(function(k){
+    const b=document.createElement("button"); b.type="button"; b.className="kbox";
+    if(sel[k.jp]!==false) b.classList.add("active");
+    b.innerHTML='<span class="kc">'+k.jp+'</span><span class="kr">'+k.kana+'</span><span class="km">'+k.mean+'</span>';
+    b.addEventListener("click",function(){
+      sel[k.jp] = (sel[k.jp]===false);   // flip
+      b.classList.toggle("active", sel[k.jp]!==false);
+      saveSettings(); updateStartEnabled();
+    });
+    grid.appendChild(b);
+  });
+}
+function updateDeckUI(){
+  const word = isWordDeck();
+  document.getElementById("kanaControls").classList.toggle("hidden", word);
+  document.getElementById("kanjiControls").classList.toggle("hidden", !word);
+  const secRow=document.getElementById("kanjiSectionRow");
+  if(secRow) secRow.classList.toggle("hidden", state.deck!=="kanji");
+  const lbl=document.getElementById("kanjiLabelText");
+  if(lbl) lbl.textContent = state.deck==="compound" ? "Words to learn" : "Kanji to learn";
+  // reflect THIS deck's own saved direction in the word-direction row
+  if(word){
+    const wd=wordDir();
+    document.getElementById("kanjiDirRow").querySelectorAll("button").forEach(function(b){
+      b.classList.toggle("active", b.dataset.val===wd);
+    });
+    renderKanjiGrid();
+  }
+}
+function troubleList(){
+  return Object.entries(trouble)
+    .filter(([,t])=>t.wrong>=troubleAddThreshold())
+    .sort((a,b)=>b[1].wrong-a[1].wrong);
+}
+function renderTrouble(){
+  const box=document.getElementById("troubleBox");
+  const list=document.getElementById("troubleList");
+  const entries=troubleList();
+  box.querySelector(".trouble-head span").textContent =
+    entries.length ? "My trouble symbols ("+entries.length+")" : "My trouble symbols";
+  list.innerHTML="";
+  if(!entries.length){
+    list.innerHTML='<div id="troubleEmpty">Miss a symbol '+troubleAddThreshold()+' times and it lands here for focused practice.</div>';
+    return;
+  }
+  entries.forEach(([kana,t])=>{
+    const c=document.createElement("button");
+    c.type="button"; c.className="trouble-chip"; c.title="Tap to remove";
+    c.innerHTML='<span class="w">'+t.wrong+'×</span><span class="k">'+kana+'</span><span class="r">'+t.romaji+'</span><span class="s">'+(t.streak?'✓'+t.streak:'')+'</span>';
+    c.addEventListener("click",function(){ delete trouble[kana]; saveTrouble(); renderTrouble(); updateStartEnabled(); });
+    list.appendChild(c);
+  });
+}
+function updateDirectionPreviews(){
+  const k = state.syllabary==="katakana" ? "カ" : "か";
+  const r = document.getElementById("dirRomaji"), kk = document.getElementById("dirKana");
+  if(r) r.textContent = "ka ➜ "+k;
+  if(kk) kk.textContent = k+" ➜ ka";
+}
+function syncRows(){
+  const map={syllabaryRow:state.syllabary, directionRow:state.direction, countRow:state.questionCount, focusRow:state.focus, deckRow:state.deck, kanjiSectionRow:state.kanjiSection, wordAutoRow:(state.wordAuto===false?"off":"on")};
+  Object.keys(map).forEach(id=>{
+    document.getElementById(id).querySelectorAll("button").forEach(b=>b.classList.toggle("active", b.dataset.val===map[id]));
+  });
+}
+function bindBtnRow(id,onSelect){
+  document.getElementById(id).querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click",function(){
+      document.getElementById(id).querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active"); onSelect(btn.dataset.val); saveSettings();
+    });
+  });
+}
+
+/* ============ Quiz ============ */
+function kanaSets(){
+  const sets=[];
+  if(state.syllabary!=="katakana")sets.push(HIRAGANA);
+  if(state.syllabary!=="hiragana")sets.push(KATAKANA);
+  return sets;
+}
+function makeQuestion(item, pool){
+  const dir=state.direction;
+  const kanaDir=dir==="kana" || dir==="type";
+  const listen=dir==="listen";
+  const answer=kanaDir?item.romaji:item.kana;
+  const prompt=kanaDir?item.kana:(listen?"🔊":item.romaji);
+  const uniqR=[...new Set(pool.map(p=>p.romaji))];
+  const uniqK=[...new Set(pool.map(p=>p.kana))];
+  const base = kanaDir ? uniqR : uniqK;
+  const fallback = kanaDir ? allRomaji() : allKanaList();
+  // prefer lookalike siblings, then same-pool symbols, then anything
+  const order = [ ...similarValues(item, kanaDir) ];
+  const dist=[];
+  const tryAdd=v=>{ if(dist.length<3 && v!==answer && !dist.includes(v)) dist.push(v); };
+  order.forEach(tryAdd);
+  shuffle(base).forEach(tryAdd);
+  if(dist.length<3) shuffle(fallback).forEach(tryAdd);
+  return {prompt,answer,romaji:item.romaji,kana:item.kana,options:shuffle([answer,...dist])};
+}
+function makeKanjiQuestion(item, pool){
+  if(!pool || !pool.length) pool = wordItems();
+  const dir=wordDir();   // mean2k | k2mean | k2read | listen
+  let prompt, answer, field;
+  if(dir==="mean2k"){ prompt=item.mean; answer=item.jp; field="jp"; }
+  else if(dir==="k2mean"){ prompt=item.jp; answer=item.mean; field="mean"; }
+  else if(dir==="k2read"){ prompt=item.jp; answer=item.romaji; field="romaji"; }
+  else { prompt="🔊"; answer=item.jp; field="jp"; }   // listen
+  const uniq=[...new Set(pool.map(p=>p[field]))];
+  const dist=[];
+  shuffle(uniq).forEach(v=>{ if(dist.length<3 && v!==answer && !dist.includes(v)) dist.push(v); });
+  if(dist.length<3) shuffle(pool.map(p=>p[field])).forEach(v=>{ if(dist.length<3 && v!==answer && !dist.includes(v)) dist.push(v); });
+  if(dist.length<3) shuffle(wordItems().map(p=>p[field])).forEach(v=>{ if(dist.length<3 && v!==answer && !dist.includes(v)) dist.push(v); });
+  return {prompt, answer, romaji:item.romaji, kana:item.kana, jp:item.jp, mean:item.mean, isKanji:true, options:shuffle([answer,...dist])};
+}
+function wordInfo(q){
+  return q.jp+" · "+q.kana+(q.romaji?" ("+q.romaji+")":"")+" — "+q.mean;
+}
+function randomItem(pool){ return pool[Math.floor(Math.random()*pool.length)]; }
+
+function generateQuiz(){
+  const isK = isWordDeck();
+  const pool = isK ? wordPool() : activePool();
+  const makeQ = isK ? makeKanjiQuestion : makeQuestion;
+  if(!pool.length) return;
+  const val=state.questionCount;
+  infinite = val==="infinite";
+  current=0; score=0; totalAnswered=0;
+  if(infinite){
+    quiz=[makeQ(randomItem(pool), pool)];
+    return;
+  }
+  if(val==="all"){
+    // each item exactly once (shuffled)
+    quiz = shuffle(pool.slice()).map(item=>makeQ(item, pool));
+  } else {
+    // full requested count, randomized (may repeat but never twice in a row)
+    let count = parseInt(val,10);
+    if(!count || count<1) count=5;
+    quiz = [];
+    let prev = null;
+    for(let i=0;i<count;i++){
+      let pick = randomItem(pool);
+      const key = isK ? pick.jp : pick.kana;
+      if(pool.length>1){
+        let tries=0;
+        while(key===prev && tries<20){ pick=randomItem(pool); tries++; }
+      }
+      prev = isK ? pick.jp : pick.kana;
+      quiz.push(makeQ(pick, pool));
+    }
+  }
+}
+
+function fitPrompt(){
+  const el=document.getElementById("question");
+  if(!el) return;
+  el.style.fontSize="";                 // reset to CSS default
+  const card=el.parentElement;
+  if(!card || !card.clientWidth) return; // not laid out (e.g. hidden)
+  const maxW=card.clientWidth-28;        // card padding
+  let size=5.2;                          // rem
+  el.style.fontSize=size+"rem";
+  let guard=0;
+  while(el.scrollWidth>maxW && size>1.1 && guard<50){
+    size-=0.2; el.style.fontSize=size+"rem"; guard++;
+  }
+}
+function renderQuestion(){
+  const q=quiz[current];
+  answered=false; correctAnswer=q.answer;
+  clearTimeout(typingWrongTimer); typingWrongTimer=null;
+  const undoEl=document.getElementById("undoNG");
+  // Undo only belongs to No-Guess self-assessment (not the typing flow)
+  undoEl.classList.toggle("hidden", !(state.deck==="kana" && state.focus==="noguess" && state.direction!=="type" && state.direction!=="listen"));
+  undoEl.disabled = undoHistory.length===0;  // enabled while there are grades to step back through
+  document.getElementById("endInfinity").classList.toggle("hidden", !infinite);
+  document.querySelector(".quiz-bar").style.visibility = infinite ? "hidden" : "visible";
+  if(infinite){
+    document.getElementById("barFill").style.width="0%";
+    document.getElementById("progress").textContent="∞";
+  } else {
+    const pct=Math.round(((current+1)/quiz.length)*100);
+    document.getElementById("barFill").style.width=pct+"%";
+    document.getElementById("progress").textContent=(current+1)+" / "+quiz.length;
+  }
+  document.getElementById("score").textContent="⭐ "+score;
+  document.getElementById("streak").textContent="🔥 "+streak;
+  const qEl=document.getElementById("question");
+  qEl.textContent=q.prompt;
+  fitPrompt();
+  const dir=curDir();
+  const typed=dir==="type";
+  const listen=dir==="listen";
+  const ng=state.deck==="kana" && state.focus==="noguess" && !typed && !listen;
+  qEl.style.cursor = listen ? "pointer" : "default";
+  qEl.onclick = listen ? function(){ playKana(q.kana); } : null;
+  let hint;
+  if(isWordDeck()){
+    const noun = state.deck==="compound" ? "word" : "kanji";
+    hint = dir==="mean2k" ? ("Pick the "+noun+" for this meaning")
+         : dir==="k2mean" ? ("What does this "+noun+" mean?")
+         : dir==="k2read" ? "Pick the reading"
+         : ("Tap the speaker to replay · pick the "+noun);
+  } else if(listen){
+    hint = "Tap the speaker to replay · pick the kana";
+  } else if(typed){
+    hint = "Type the romaji, then tap Check";
+  } else if(ng){
+    hint = "Try to recall — tap ✓ if you know it, ✗ to reveal";
+  } else {
+    hint = (state.direction==="kana") ? "What romaji is this?" : "Which kana is this romaji?";
+  }
+  document.getElementById("hint").textContent = hint;
+  if(listen) playKana(q.kana);   // auto-play the prompt sound
+  const fb=document.getElementById("feedback"); fb.textContent=""; fb.className="feedback";
+  const nxt=document.getElementById("nextBtn"); nxt.classList.add("hidden"); nxt.disabled=false;
+  const c=document.getElementById("answerChoices"); c.innerHTML="";
+  if(typed){
+    const wrap=document.createElement("div"); wrap.className="typing-wrap";
+    const inp=document.createElement("input"); inp.type="text"; inp.id="typedInput"; inp.className="typed-input";
+    inp.setAttribute("autocapitalize","off"); inp.setAttribute("autocomplete","off");
+    inp.setAttribute("autocorrect","off"); inp.setAttribute("spellcheck","false"); inp.placeholder="romaji…";
+    inp.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); submitTyped(); } });
+    inp.addEventListener("input",onTypedInput);
+    const chk=document.createElement("button"); chk.type="button"; chk.id="typedCheck"; chk.className="typed-check"; chk.textContent="Check";
+    chk.addEventListener("click",submitTyped);
+    wrap.appendChild(inp); wrap.appendChild(chk);
+    c.appendChild(wrap);
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 60);
+  } else if(ng){
+    const yes=document.createElement("button"); yes.type="button"; yes.className="grade grade-yes"; yes.textContent="✓  I know it";
+    const no=document.createElement("button"); no.type="button"; no.className="grade grade-no"; no.textContent="✗  Show answer";
+    yes.addEventListener("click",function(){ grade(true); });
+    no.addEventListener("click",function(){ grade(false); });
+    c.appendChild(yes); c.appendChild(no);
+  } else {
+    q.options.forEach(opt=>{
+      const b=document.createElement("button"); b.type="button"; b.textContent=opt;
+      b.addEventListener("click",function(){ answer(b,opt); }); c.appendChild(b);
+    });
+  }
+}
+
+function answer(btn,chosen){
+  if(answered)return; answered=true; totalAnswered++;
+  const fb=document.getElementById("feedback");
+  const buttons=document.querySelectorAll("#answerChoices button");
+  const nxt=document.getElementById("nextBtn");
+  const cur=quiz[current];
+  const info = (cur && cur.isKanji) ? wordInfo(cur) : null;
+  if(chosen===correctAnswer){
+    score++; btn.classList.add("correct");
+    fb.textContent = info ? info : "✨ Correct!"; fb.className="feedback ok";
+  }else{
+    btn.classList.add("wrong");
+    buttons.forEach(b=>{ if(b.textContent===correctAnswer)b.classList.add("correct"); });
+    fb.textContent = info ? info : ("Answer: "+correctAnswer); fb.className="feedback no";
+  }
+  const q=quiz[current];
+  playKana(q.kana);
+  buzzAnswer(chosen===correctAnswer);
+  updateTrouble(q, chosen===correctAnswer);
+  updateStreak(chosen===correctAnswer);
+  updateSpeed();
+  buttons.forEach(b=>b.disabled=true);
+  document.getElementById("score").textContent="⭐ "+score;
+  // Auto-advance is skippable for word decks (kanji/compounds)
+  const autoOk = !(cur && cur.isKanji && state.wordAuto===false);
+  if(chosen===correctAnswer && autoOk){
+    nxt.classList.add("hidden");
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(nextQuestion, 700);
+  } else {
+    // wrong, or auto-advance off: keep Next so it can be read first
+    nxt.classList.remove("hidden");
+    nxt.disabled=false;
+    nxt.textContent=(!infinite && current+1>=quiz.length)?"See Results ➜":"Next ➜";
+  }
+}
+function onTypedInput(){
+  if(answered) return;
+  const q=quiz[current];
+  const input=document.getElementById("typedInput");
+  if(!input) return;
+  const typed=input.value.trim().toLowerCase();
+  clearTimeout(typingWrongTimer); typingWrongTimer=null;
+  if(!typed) return;
+  // auto-accept the instant it matches an accepted spelling
+  if(acceptsRomaji(q.romaji, typed)){ submitTyped(); return; }
+  // if it can no longer become a valid answer, grade wrong after a short pause
+  const forms=[q.romaji].concat(ROMAJI_ALIASES[q.romaji]||[]);
+  const stillPossible=forms.some(f=>f.startsWith(typed));
+  if(!stillPossible){ typingWrongTimer=setTimeout(submitTyped, 700); }
+}
+function submitTyped(){
+  clearTimeout(typingWrongTimer); typingWrongTimer=null;
+  if(answered) return;
+  const q=quiz[current];
+  const input=document.getElementById("typedInput");
+  if(!input) return;
+  const typed=input.value;
+  if(!typed.trim()) return;   // ignore empty submit
+  answered=true; totalAnswered++;
+  const ok=acceptsRomaji(q.romaji, typed);
+  input.disabled=true;
+  const chk=document.getElementById("typedCheck"); if(chk) chk.disabled=true;
+  const fb=document.getElementById("feedback");
+  const nxt=document.getElementById("nextBtn");
+  document.getElementById("hint").textContent=q.kana;
+  if(ok){
+    score++;
+    fb.textContent="✨ Correct!  "+q.kana+" = "+q.romaji; fb.className="feedback ok";
+  } else {
+    fb.textContent="✗ Answer: "+q.romaji+"  ("+q.kana+")"; fb.className="feedback no";
+  }
+  playKana(q.kana);
+  buzzAnswer(ok);
+  updateTrouble(q, ok);
+  updateStreak(ok);
+  updateSpeed();
+  document.getElementById("score").textContent="⭐ "+score;
+  if(ok){
+    nxt.classList.add("hidden");
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(nextQuestion, 700);
+  } else {
+    nxt.classList.remove("hidden"); nxt.disabled=false;
+    nxt.textContent=(!infinite && current+1>=quiz.length)?"See Results ➜":"Next ➜";
+  }
+}
+function updateTrouble(q, isCorrect){
+  if(q && q.isKanji) return;   // kanji aren't tracked in the kana trouble list (yet)
+  if(isCorrect){
+    if(trouble[q.kana]){
+      trouble[q.kana].streak=(trouble[q.kana].streak||0)+1;
+      if(trouble[q.kana].streak>=troubleClearStreak()) delete trouble[q.kana];
+    }
+  } else {
+    if(!trouble[q.kana]) trouble[q.kana]={romaji:q.romaji, wrong:0, streak:0};
+    trouble[q.kana].wrong++; trouble[q.kana].streak=0;
+  }
+  saveTrouble();
+}
+
+/* No-Guess (self-assessment) mode */
+function grade(know){
+  if(answered) return;
+  const q=quiz[current];
+  // push pre-grade state so Undo can step back through symbols
+  undoHistory.push({ question:q, qindex:current, know:know, score:score, streak:streak,
+                     totalAnswered:totalAnswered, trouble: JSON.parse(JSON.stringify(trouble)) });
+  answered=true; totalAnswered++;
+  const fb=document.getElementById("feedback");
+  const nxt=document.getElementById("nextBtn");
+  const buttons=document.querySelectorAll("#answerChoices button");
+  // keep the big prompt static; show the reveal in the hint line instead
+  const reveal = q.prompt===q.kana ? q.romaji : q.kana;
+  document.getElementById("hint").textContent=reveal;
+  document.getElementById("undoNG").disabled=false;
+  buttons.forEach(b=>b.disabled=true);
+  if(know){
+    score++;
+    fb.textContent="✓ Got it!  "+q.kana+" = "+q.romaji;
+    fb.className="feedback ok";
+    updateTrouble(q, true);
+    updateStreak(true);
+    nxt.classList.add("hidden");
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(nextQuestion, 800);
+  } else {
+    fb.textContent="✗ It's  "+q.kana+" = "+q.romaji+" — study it";
+    fb.className="feedback no";
+    updateTrouble(q, false);
+    updateStreak(false);
+    nxt.classList.remove("hidden"); nxt.disabled=false;
+    nxt.textContent=(!infinite && current+1>=quiz.length)?"See Results ➜":"Next ➜";
+  }
+  playKana(q.kana);
+  buzzAnswer(know);
+  document.getElementById("score").textContent="⭐ "+score;
+  document.getElementById("streak").textContent="🔥 "+streak;
+  updateSpeed();
+}
+function undoNoGuess(){
+  if(!undoHistory.length) return;
+  clearTimeout(autoTimer);
+  const s=undoHistory.pop();
+  if(infinite){
+    quiz=[s.question]; current=0;   // infinite mutates quiz each step; restore the exact symbol
+  } else {
+    current=s.qindex;
+  }
+  score=s.score; totalAnswered=s.totalAnswered;
+  // undoing "I know it" means you actually didn't know -> streak breaks to 0;
+  // undoing an accidental "show answer" restores the streak you had.
+  streak = s.know ? 0 : s.streak;
+  trouble=s.trouble;
+  saveTrouble();
+  renderQuestion();
+  document.getElementById("score").textContent="⭐ "+score;
+  document.getElementById("streak").textContent="🔥 "+streak;
+  document.getElementById("undoNG").disabled = undoHistory.length===0;
+}
+
+function updateSpeed(){
+  if(!startTime) return;
+  const sec=(Date.now()-startTime)/1000;
+  const spm = sec>0 ? Math.round(totalAnswered/sec*60) : 0;
+  document.getElementById("speed").textContent="⚡ "+spm+"/m";
+}
+
+function updateStreak(isCorrect){
+  if(isCorrect){
+    streak++;
+    if(streak>bestStreak){ bestStreak=streak; try{ localStorage.setItem("kana.best.v1", bestStreak); }catch(e){} }
+  } else {
+    streak=0;
+  }
+  document.getElementById("streak").textContent="🔥 "+streak;
+}
+
+function nextQuestion(){
+  clearTimeout(typingWrongTimer); typingWrongTimer=null;
+  if(infinite){
+    const isK = isWordDeck();
+    const pool = isK ? wordPool() : activePool();
+    const makeQ = isK ? makeKanjiQuestion : makeQuestion;
+    const keyOf = x => isK ? x.jp : x.kana;
+    if(pool.length){
+      let pick=randomItem(pool);
+      if(pool.length>1){
+        let tries=0;
+        while(keyOf(pick)===keyOf(quiz[0]) && tries<20){ pick=randomItem(pool); tries++; }
+      }
+      quiz=[makeQ(pick, pool)]; current=0;
+    }
+    renderQuestion();
+  } else {
+    current++;
+    if(current>=quiz.length) showResults();
+    else renderQuestion();
+  }
+}
+
+function showResults(){
+  clearTimeout(autoTimer);
+  clearTimeout(typingWrongTimer); typingWrongTimer=null;
+  document.getElementById("actionBar").classList.add("hidden");
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
+  const denom = infinite ? Math.max(totalAnswered,1) : quiz.length;
+  const pct=Math.round((score/denom)*100);
+  const txt = infinite
+    ? "You answered "+totalAnswered+" questions — "+score+" correct."
+    : "You got "+score+" out of "+quiz.length+" questions right.";
+  document.getElementById("resultText").textContent=txt;
+  const elapsed=Date.now()-startTime;
+  const avg = elapsed>0 ? Math.round(totalAnswered/(elapsed/60000)) : 0;
+  document.getElementById("speedResult").textContent="⚡ Average speed: "+avg+" answers/min";
+  document.getElementById("bestStreak").textContent="🔥 Best streak: "+bestStreak;
+  document.getElementById("ring").style.setProperty("--p",pct);
+  const ringPct=document.getElementById("ringPct");
+  let n=0; const step=()=>{ n+=2; if(n>pct)n=pct; ringPct.textContent=n+"%"; if(n<pct)requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  const v=document.getElementById("verdict");
+  v.textContent = pct===100?"🏆 Perfect!":pct>=80?"🌸 素晴らしい":pct>=50?"🎌 Keep going!":"💪 がんばって!";
+}
+
+function startQuiz(){
+  clearTimeout(autoTimer);
+  clearTimeout(typingWrongTimer); typingWrongTimer=null;
+  undoHistory=[];
+  startTime=Date.now();
+  generateQuiz();
+  document.getElementById("setup").classList.add("hidden");
+  document.getElementById("results").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  document.getElementById("actionBar").classList.remove("hidden");
+  document.getElementById("endInfinity").classList.toggle("hidden", !infinite);
+  renderQuestion();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goSettings(){
+  document.getElementById("actionBar").classList.add("hidden");
+  document.getElementById("results").classList.add("hidden");
+  document.getElementById("setup").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function abandonQuiz(){
+  clearTimeout(autoTimer);
+  clearTimeout(typingWrongTimer); typingWrongTimer=null;
+  document.getElementById("actionBar").classList.add("hidden");
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("results").classList.add("hidden");
+  document.getElementById("setup").classList.remove("hidden");
+  renderTrouble(); updateStartEnabled();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============ Wire up ============ */
+(function(){
+  loadSettings(); loadTrouble();
+  bestStreak=parseInt((localStorage.getItem("kana.best.v1")||"0"),10)||0;
+  renderGroups(); renderTrouble(); syncRows(); updateStartEnabled(); updateDirectionPreviews();
+  (function initTroubleSettings(){
+    var a=document.getElementById("tAdd"), c=document.getElementById("tClear");
+    if(!a||!c) return;
+    a.value=state.troubleAdd; c.value=state.troubleClear;
+    function commit(){
+      var av=parseInt(a.value,10); if(!(av>=1)) av=1; if(av>15) av=15; a.value=av; state.troubleAdd=av;
+      var cv=parseInt(c.value,10); if(!(cv>=1)) cv=1; if(cv>30) cv=30; c.value=cv; state.troubleClear=cv;
+      saveSettings(); renderTrouble(); updateStartEnabled();
+    }
+    a.addEventListener("change",commit);
+    c.addEventListener("change",commit);
+  })();
+  renderThemeSwatches(); applyTheme(state.theme||"sakura");
+  document.querySelectorAll("#feedbackRow button").forEach(function(b){
+    var key=b.getAttribute("data-fb");
+    b.classList.toggle("active", !!state[key]);
+    b.addEventListener("click",function(){
+      state[key]=!state[key];
+      b.classList.toggle("active", state[key]);
+      saveSettings();
+      if(key==="audio" && state.audio) playKana("あ");
+    });
+  });
+  (function initHapticSlider(){
+    var slider=document.getElementById("hapticSlider");
+    var valEl=document.getElementById("hapticVal");
+    if(!slider) return;
+    if(typeof state.hapticMs!=="number") state.hapticMs=30;
+    function showVal(){ valEl.textContent = (state.hapticMs>0 ? state.hapticMs+" ms" : "off"); }
+    slider.value = state.hapticMs; showVal();
+    var lastPreview=0;
+    function commit(){
+      state.hapticMs = parseInt(slider.value,10)||0;
+      showVal(); saveSettings();
+      if(state.hapticMs>0){ var now=Date.now(); if(now-lastPreview>180){ lastPreview=now; buzz(state.hapticMs); } }
+    }
+    slider.addEventListener("input", function(){ valEl.textContent = (parseInt(slider.value,10)>0 ? slider.value+" ms" : "off"); });
+    slider.addEventListener("change", commit);
+    slider.addEventListener("touchend", commit);
+  })();
+  bindBtnRow("syllabaryRow",function(v){ state.syllabary=v; renderGroups(); updateDirectionPreviews(); updateStartEnabled(); });
+  bindBtnRow("directionRow",function(v){ state.direction=v; });
+  bindBtnRow("countRow",function(v){ state.questionCount=v; });
+  bindBtnRow("focusRow",function(v){ state.focus=v; updateStartEnabled(); });
+  bindBtnRow("deckRow",function(v){ state.deck=v; updateDeckUI(); updateStartEnabled(); });
+  bindBtnRow("kanjiDirRow",function(v){ if(state.deck==="compound") state.compoundDir=v; else state.kanjiDir=v; });
+  bindBtnRow("wordAutoRow",function(v){ state.wordAuto=(v==="on"); });
+  bindBtnRow("kanjiSectionRow",function(v){ state.kanjiSection=v; renderKanjiGrid(); });
+  renderKanjiGrid();
+  document.getElementById("kAll").addEventListener("click",function(){ const s=wordSel(); currentWordList().forEach(k=>s[k.jp]=true); renderKanjiGrid(); saveSettings(); updateStartEnabled(); });
+  document.getElementById("kNone").addEventListener("click",function(){ const s=wordSel(); currentWordList().forEach(k=>s[k.jp]=false); renderKanjiGrid(); saveSettings(); updateStartEnabled(); });
+  updateDeckUI();
+  document.getElementById("startBtn").addEventListener("click",startQuiz);
+  document.getElementById("nextBtn").addEventListener("click",nextQuestion);
+  document.getElementById("endInfinity").addEventListener("click",showResults);
+  document.getElementById("abandonBtn").addEventListener("click",abandonQuiz);
+  document.getElementById("restartBtn").addEventListener("click",startQuiz);
+  document.getElementById("settingsBtn").addEventListener("click",function(){ goSettings(); renderTrouble(); updateStartEnabled(); });
+  document.getElementById("clearTrouble").addEventListener("click",function(){ trouble={}; saveTrouble(); renderTrouble(); updateStartEnabled(); });
+  document.getElementById("undoNG").addEventListener("click",undoNoGuess);
+  document.getElementById("selAll").addEventListener("click",function(){ GROUPS.forEach(g=>state.selectedGroups[g[0]]=true); renderGroups(); updateStartEnabled(); saveSettings(); });
+  document.getElementById("selNone").addEventListener("click",function(){ GROUPS.forEach(g=>state.selectedGroups[g[0]]=false); renderGroups(); updateStartEnabled(); saveSettings(); });
+  document.getElementById("selBasic").addEventListener("click",function(){ GROUPS.forEach(g=>state.selectedGroups[g[0]]= !/Dakuten/i.test(g[0])); renderGroups(); updateStartEnabled(); saveSettings(); });
+  document.getElementById("selDakuten").addEventListener("click",function(){ GROUPS.forEach(g=>state.selectedGroups[g[0]]= /Dakuten/i.test(g[0])); renderGroups(); updateStartEnabled(); saveSettings(); });
+})();
+</script>
+</body>
+</html>
